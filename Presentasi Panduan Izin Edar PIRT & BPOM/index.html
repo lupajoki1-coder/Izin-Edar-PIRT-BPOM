@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Izin Edar: PIRT & BPOM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Abu-abu muda */
+            color: #334155;
+        }
+        /* Custom styles for 3D depth and professional look */
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 1px solid #e2e8f0;
+        }
+        .card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .professional-blue {
+            color: #2563eb;
+        }
+        .bg-professional-blue {
+            background-color: #2563eb;
+        }
+        .btn {
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.1);
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 10px rgba(37, 99, 235, 0.2);
+        }
+        .floating-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 50;
+        }
+        /* Accordion styles */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+        }
+        .accordion-content.open {
+            max-height: 1000px; /* Adjust as needed */
+            transition: max-height 1s ease-in-out;
+        }
+        .highlight {
+            background-color: #bfdbfe;
+            border-radius: 3px;
+        }
+        /* Tooltip */
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .tooltip-text {
+            visibility: hidden;
+            width: 220px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -110px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1e293b transparent transparent transparent;
+        }
+        .tooltip-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        /* Parallax header */
+        .header-parallax {
+            background-image: url('./images/header-bg.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg sticky top-0 z-40 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <svg class="h-8 w-8 text-professional-blue" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                    </svg>
+                    <span class="text-xl font-bold text-slate-700">Panduan Regulasi</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative group">
+                        <button class="text-slate-600 hover:text-professional-blue font-semibold transition-colors duration-200">Navigasi Cepat</button>
+                        <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-lg mt-2 p-2 w-56 animate-fade-in-down">
+                            <a href="#pirt" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded">SPP-IRT</a>
+                            <a href="#bpom" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded">Izin Edar BPOM</a>
+                            <a href="#perbandingan" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded">Perbandingan</a>
+                            <a href="#studi-kasus" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded">Studi Kasus</a>
+                            <a href="#rekomendasi" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded">Rekomendasi</a>
+                        </div>
+                    </div>
+                     <div class="relative flex items-center">
+                        <input type="text" id="searchInput" placeholder="Cari di halaman ini..." class="w-64 px-4 py-2 border border-slate-300 rounded-full focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-300">
+                        <i class="fa fa-search absolute right-4 text-slate-400"></i>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-slate-600 hover:text-professional-blue">
+                        <i class="fas fa-bars fa-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white p-4">
+             <a href="#pirt" class="block py-2 text-slate-700 hover:text-professional-blue">SPP-IRT</a>
+             <a href="#bpom" class="block py-2 text-slate-700 hover:text-professional-blue">Izin Edar BPOM</a>
+             <a href="#perbandingan" class="block py-2 text-slate-700 hover:text-professional-blue">Perbandingan</a>
+             <a href="#studi-kasus" class="block py-2 text-slate-700 hover:text-professional-blue">Studi Kasus</a>
+             <a href="#rekomendasi" class="block py-2 text-slate-700 hover:text-professional-blue">Rekomendasi</a>
+            <div class="mt-4">
+                <input type="text" id="mobileSearchInput" placeholder="Cari..." class="w-full px-4 py-2 border rounded-full">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- Hero Section -->
+        <section class="header-parallax relative text-white rounded-xl overflow-hidden mb-16" style="min-height: 50vh;">
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="relative h-full flex flex-col justify-center items-center text-center p-8 z-10">
+                <h1 data-aos="fade-down" class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 tracking-tight" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">Menavigasi Kepatuhan Regulasi di Indonesia</h1>
+                <p data-aos="fade-up" data-aos-delay="200" class="max-w-3xl text-lg md:text-xl text-slate-200" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.7);">Panduan Komprehensif Izin Edar PIRT dan BPOM untuk Usaha Kuliner, Kosmetik, dan Herbal.</p>
+            </div>
+        </section>
+
+        <!-- Ringkasan Eksekutif -->
+        <section id="ringkasan" class="mb-16">
+            <div class="card p-8" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4 border-l-4 border-professional-blue pl-4">Ringkasan Eksekutif</h2>
+                <div class="space-y-4 text-slate-600 leading-relaxed">
+                    <p>Laporan ini menyajikan analisis mendalam mengenai dua pilar utama perizinan edar produk di Indonesia: Sertifikat Produksi Pangan Industri Rumah Tangga (SPP-IRT) dan Izin Edar Badan Pengawas Obat dan Makanan (BPOM). Analisis ini menegaskan bahwa pemilihan antara PIRT dan BPOM bukanlah sekadar persoalan skala usaha, melainkan sebuah keputusan bisnis strategis yang fundamental. Determinan utama dalam memilih jalur regulasi yang tepat adalah asesmen yang ketat terhadap risiko produk, teknologi pengolahan yang digunakan, dan target pasar yang dituju.</p>
+                    <div class="grid md:grid-cols-2 gap-6 pt-4">
+                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                             <h3 class="font-bold text-lg text-slate-700 mb-2">Temuan Kunci:</h3>
+                             <ul class="list-disc list-inside space-y-2">
+                                <li><span class="font-semibold">SPP-IRT</span> diposisikan sebagai gerbang masuk yang aksesibel bagi usaha mikro pangan berisiko rendah.</li>
+                                <li><span class="font-semibold">Izin Edar BPOM</span> merupakan standar nasional wajib untuk produk berisiko lebih tinggi dan ambisi pasar yang luas.</li>
+                                <li>Telah terjadi pergeseran regulasi signifikan menuju pendekatan berbasis risiko dan terintegrasi digital.</li>
+                            </ul>
+                        </div>
+                         <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                              <h3 class="font-bold text-lg text-blue-800 mb-2">Kesimpulan Utama:</h3>
+                              <p class="text-blue-700">Pemahaman mendalam terhadap perbedaan fundamental kedua izin ini krusial bagi pelaku usaha untuk mengalokasikan sumber daya secara efektif, memitigasi risiko hukum, dan menyelaraskan strategi regulasi dengan tujuan pertumbuhan bisnis jangka panjang.</p>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: PIRT -->
+        <section id="pirt" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6" data-aos="fade-right">Bagian 1: SPP-IRT: Gerbang Usaha Pangan Skala Mikro</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="card p-6" data-aos="fade-up">
+                        <h3 class="font-bold text-xl text-slate-700 mb-3">1.1. Kerangka Hukum Modern</h3>
+                        <p>Landasan hukum utama kini adalah <span class="font-semibold text-professional-blue">Peraturan BPOM No. 4 Tahun 2024</span>, yang mengintegrasikan perizinan PIRT ke dalam kerangka perizinan berbasis risiko nasional melalui PP No. 5 Tahun 2021.</p>
+                    </div>
+                     <div class="card p-6" data-aos="fade-up">
+                        <h3 class="font-bold text-xl text-slate-700 mb-3">1.2. Mendefinisikan Batasan</h3>
+                        <p>Produk PIRT harus berisiko rendah, masa simpan >7 hari (suhu ruang), dan dikemas eceran. Produk seperti <span class="font-semibold">frozen food</span>, susu, dan pangan bayi <span class="text-red-600 font-bold">wajib</span> BPOM.</p>
+                    </div>
+                    <div class="card p-6" data-aos="fade-up">
+                        <h3 class="font-bold text-xl text-slate-700 mb-3">1.3. Jalur Digital via OSS</h3>
+                        <p>Proses pengajuan terintegrasi melalui portal <span class="font-semibold">Online Single Submission (OSS)</span>. Prasyarat utama adalah kepemilikan Nomor Induk Berusaha (NIB).</p>
+                    </div>
+                </div>
+                <div class="card p-6 flex flex-col justify-center items-center" data-aos="zoom-in">
+                    <img src="./images/pirt-process.png" alt="Proses Alur PIRT" class="max-w-full h-auto rounded-lg mb-4">
+                    <h4 class="text-lg font-semibold text-center text-slate-700">Visualisasi Alur Pengajuan SPP-IRT</h4>
+                    <p class="text-sm text-center text-slate-500">Dari NIB hingga verifikasi oleh Dinas Kesehatan.</p>
+                </div>
+            </div>
+             <div class="mt-8 space-y-4">
+                <div id="accordion-pirt" class="card" data-aos="fade-up">
+                    <button class="accordion-toggle w-full text-left p-5 font-semibold text-lg flex justify-between items-center">
+                        <span>1.4. Kewajiban & 1.5. Analisis Biaya</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-5 pb-5 text-slate-600">
+                        <h4 class="font-bold text-lg mt-2 mb-2">Kewajiban Pasca-Penerbitan</h4>
+                        <p>Pelaku usaha wajib memenuhi komitmen dalam 3 bulan, yaitu mengikuti <span class="font-semibold">Penyuluhan Keamanan Pangan (PKP)</span> dan menerapkan <span class="font-semibold">Cara Produksi Pangan Olahan yang Baik (CPPOB-IRT)</span>.</p>
+                        <hr class="my-4">
+                        <h4 class="font-bold text-lg mb-2">Analisis Finansial</h4>
+                        <p>Meskipun pendaftaran gratis, ada biaya kepatuhan riil. Estimasi total biaya berkisar <span class="font-bold text-professional-blue">Rp 1.000.000 hingga Rp 2.500.000</span>, mencakup pelatihan PKP, uji lab, dan perbaikan sarana.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: BPOM -->
+        <section id="bpom" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6" data-aos="fade-left">Bagian 2: Izin Edar BPOM: Standar Nasional Skala Luas</h2>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Card 1: Pangan Olahan -->
+                <div class="card" data-aos="fade-up">
+                    <img src="./images/bpom-pangan.jpg" alt="Pangan Olahan" class="rounded-t-lg w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-slate-700 mb-2">2.2. Jalur Pangan Olahan</h3>
+                        <p class="text-sm text-slate-600">Menggunakan sistem registrasi berbasis risiko (Menengah Rendah, Menengah Tinggi, Tinggi) melalui platform <span class="font-semibold">ereg-rba.pom.go.id</span>. Diatur oleh <span class="font-semibold text-professional-blue">PerBPOM No. 23/2023</span>.</p>
+                    </div>
+                </div>
+                 <!-- Card 2: Kosmetika -->
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="./images/bpom-kosmetik.jpg" alt="Kosmetika" class="rounded-t-lg w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-slate-700 mb-2">2.3. Jalur Kosmetika</h3>
+                        <p class="text-sm text-slate-600">Menerapkan sistem <span class="font-semibold">Notifikasi (NA)</span>. Pelaku usaha wajib menyimpan Dokumen Informasi Produk (DIP) untuk audit. Platform: <span class="font-semibold">notifkos.pom.go.id</span>.</p>
+                    </div>
+                </div>
+                <!-- Card 3: Obat Tradisional -->
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="./images/bpom-herbal.jpg" alt="Obat Tradisional" class="rounded-t-lg w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-slate-700 mb-2">2.4. Jalur Obat Tradisional</h3>
+                        <p class="text-sm text-slate-600">Proses paling kompleks dan berjenjang (UMOT, UKOT, IOT) berdasarkan skala dan bukti ilmiah (Jamu, OHT, Fitofarmaka). Platform: <span class="font-semibold">asrot.pom.go.id</span>.</p>
+                    </div>
+                </div>
+            </div>
+             <div class="mt-8 card p-6" data-aos="fade-up">
+                <h3 class="font-bold text-xl text-slate-700 mb-3">2.5. Struktur Biaya Komprehensif (PNBP)</h3>
+                <p class="text-slate-600">Biaya resmi diatur dalam PP No. 32 Tahun 2017. Tersedia <span class="font-semibold text-green-600">diskon 50%</span> untuk Usaha Mikro dan Kecil (UMK). Biaya bervariasi per kategori produk, mulai dari Rp 300.000 untuk makanan ringan hingga Rp 3.000.000 untuk pangan berklaim.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Perbandingan -->
+        <section id="perbandingan" class="mb-16">
+             <h2 class="text-3xl font-bold text-slate-800 mb-6 text-center" data-aos="fade-up">Bagian 3: Perbandingan Strategis: PIRT vs. BPOM</h2>
+            <div class="card overflow-hidden" data-aos="zoom-in-up">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Fitur</th>
+                                <th scope="col" class="px-6 py-3 bg-blue-50">SPP-IRT</th>
+                                <th scope="col" class="px-6 py-3 bg-green-50">Izin Edar BPOM</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b">
+                                <td class="px-6 py-4 font-semibold text-slate-900">Otoritas Penerbit</td>
+                                <td class="px-6 py-4 bg-blue-50">Dinas Kesehatan (Pemda)</td>
+                                <td class="px-6 py-4 bg-green-50">Badan POM (Pusat)</td>
+                            </tr>
+                            <tr class="bg-white border-b">
+                                <td class="px-6 py-4 font-semibold text-slate-900">Ruang Lingkup Produk</td>
+                                <td class="px-6 py-4 bg-blue-50">Hanya pangan olahan risiko rendah</td>
+                                <td class="px-6 py-4 bg-green-50">Pangan (semua risiko), kosmetik, herbal</td>
+                            </tr>
+                             <tr class="bg-white border-b">
+                                <td class="px-6 py-4 font-semibold text-slate-900">Biaya Resmi (PNBP)</td>
+                                <td class="px-6 py-4 bg-blue-50">Rp 0</td>
+                                <td class="px-6 py-4 bg-green-50">Bervariasi (Rp 200rb - Rp 3jt+)</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 font-semibold text-slate-900">Akses Pasar</td>
+                                <td class="px-6 py-4 bg-blue-50">Lokal, tradisional, penjualan langsung</td>
+                                <td class="px-6 py-4 bg-green-50">Nasional, ritel modern, ekspor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Studi Kasus -->
+        <section id="studi-kasus" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6 text-center" data-aos="fade-up">Bagian 4: Simulasi Implementatif (Studi Kasus)</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Kuliner -->
+                <div class="card p-6" data-aos="fade-up">
+                    <img src="./images/kuliner-sambal.jpg" alt="Sambal Artisan" class="rounded-lg mb-4 h-40 w-full object-cover">
+                    <h3 class="font-bold text-xl text-slate-700 mb-2">Kuliner: Sambal vs. Rendang Beku</h3>
+                    <p class="text-sm text-slate-600">Sambal kemasan botol (risiko rendah) cukup dengan <span class="font-semibold text-blue-600">PIRT</span>. Rendang beku (risiko tinggi) wajib <span class="font-semibold text-green-600">Izin Edar BPOM</span>.</p>
+                </div>
+                <!-- Kosmetik -->
+                 <div class="card p-6" data-aos="fade-up" data-aos-delay="100">
+                    <img src="./images/kosmetik-sabun.jpg" alt="Sabun Batang" class="rounded-lg mb-4 h-40 w-full object-cover">
+                    <h3 class="font-bold text-xl text-slate-700 mb-2">Kosmetik: Sabun vs. Serum</h3>
+                    <p class="text-sm text-slate-600">Keduanya memerlukan <span class="font-semibold text-green-600">Notifikasi (NA) BPOM</span>. Namun, serum anti-penuaan membutuhkan Dokumen Informasi Produk (DIP) yang jauh lebih kuat untuk membuktikan klaimnya.</p>
+                </div>
+                <!-- Herbal -->
+                 <div class="card p-6" data-aos="fade-up" data-aos-delay="200">
+                    <img src="./images/herbal-jamu.jpg" alt="Jamu Bubuk" class="rounded-lg mb-4 h-40 w-full object-cover">
+                    <h3 class="font-bold text-xl text-slate-700 mb-2">Herbal: Jamu Bubuk vs. Kapsul Ekstrak</h3>
+                    <p class="text-sm text-slate-600">Jamu bubuk (bukti empiris) masuk kategori <span class="font-semibold text-green-600">Jamu (TR)</span>. Kapsul ekstrak terstandar (bukti praklinik) memerlukan izin <span class="font-semibold text-green-600">Obat Herbal Terstandar (HT)</span>.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 5: Rekomendasi -->
+        <section id="rekomendasi" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6" data-aos="fade-right">Bagian 5: Rekomendasi Strategis dan Proyeksi Regulasi</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
+                    <div class="card p-6" data-aos="fade-up">
+                        <h3 class="font-bold text-xl text-slate-700 mb-3">5.1. Kerangka Pengambilan Keputusan</h3>
+                        <p>Pemilihan izin harus berdasarkan 4 faktor: <span class="font-semibold">Risiko Produk, Skala Usaha, Ambisi Pasar, dan Klaim Pemasaran</span>. Gunakan matriks keputusan sebagai panduan logis.</p>
+                    </div>
+                    <div class="card p-6" data-aos="fade-up">
+                        <h3 class="font-bold text-xl text-slate-700 mb-3">5.2. Praktik Terbaik Kepatuhan</h3>
+                        <ul class="list-disc list-inside space-y-2 text-slate-600">
+                            <li><span class="font-semibold">Dokumentasi:</span> Simpan semua catatan produksi dan distribusi.</li>
+                            <li><span class="font-semibold">Perpanjangan Proaktif:</span> Mulai proses perpanjangan 3-6 bulan sebelum kedaluwarsa.</li>
+                            <li><span class="font-semibold">Manajemen Perubahan:</span> Laporkan setiap perubahan komposisi atau data perusahaan.</li>
+                            <li><span class="font-semibold">Tetap Terinformasi:</span> Pantau situs web resmi BPOM secara berkala.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card p-6" data-aos="fade-up">
+                    <h3 class="font-bold text-xl text-slate-700 mb-3">5.3. Mengantisipasi Tren Masa Depan</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-microchip text-xl text-professional-blue mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">Peningkatan Digitalisasi</h4>
+                                <p class="text-sm text-slate-500">Integrasi sistem OSS dan e-reg akan terus berlanjut.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-link text-xl text-professional-blue mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">Peningkatan Keterlacakan (Traceability)</h4>
+                                <p class="text-sm text-slate-500">Tuntutan dokumentasi rantai pasok yang lebih kuat.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start space-x-3">
+                            <i class="fas fa-globe text-xl text-professional-blue mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">Harmonisasi Standar Internasional</h4>
+                                <p class="text-sm text-slate-500">Penyelarasan dengan standar global seperti Codex.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Buttons -->
+    <div class="floating-btn flex flex-col space-y-3">
+        <button id="glossaryBtn" class="btn btn-primary w-16 h-16 rounded-full flex items-center justify-center shadow-lg" title="Buka Glosarium">
+             <i class="fas fa-book fa-2x"></i>
+        </button>
+         <a href="#header" class="btn bg-white text-professional-blue w-16 h-16 rounded-full flex items-center justify-center shadow-lg" title="Kembali ke Atas">
+             <i class="fas fa-arrow-up fa-2x"></i>
+        </a>
+    </div>
+
+    <!-- Glossary Modal -->
+    <div id="glossaryModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+        <div class="card w-full max-w-2xl max-h-[80vh] flex flex-col" data-aos="zoom-in">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 class="text-2xl font-bold text-slate-800">Glosarium Istilah</h3>
+                <button id="closeGlossaryBtn" class="text-slate-500 hover:text-red-500 text-2xl">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <dl class="divide-y divide-slate-200">
+                    <div class="py-3">
+                        <dt class="font-semibold text-slate-700">SPP-IRT</dt>
+                        <dd class="text-slate-600 mt-1">Sertifikat Produksi Pangan Industri Rumah Tangga. Izin untuk usaha pangan skala mikro dengan produk berisiko rendah.</dd>
+                    </div>
+                    <div class="py-3">
+                        <dt class="font-semibold text-slate-700">BPOM</dt>
+                        <dd class="text-slate-600 mt-1">Badan Pengawas Obat dan Makanan. Otoritas nasional yang menerbitkan izin edar untuk produk dengan cakupan pasar luas atau risiko lebih tinggi.</dd>
+                    </div>
+                     <div class="py-3">
+                        <dt class="font-semibold text-slate-700">OSS</dt>
+                        <dd class="text-slate-600 mt-1">Online Single Submission. Sistem perizinan berusaha terintegrasi secara elektronik yang dikelola pemerintah.</dd>
+                    </div>
+                     <div class="py-3">
+                        <dt class="font-semibold text-slate-700">NIB</dt>
+                        <dd class="text-slate-600 mt-1">Nomor Induk Berusaha. Identitas pelaku usaha yang diterbitkan oleh lembaga OSS.</dd>
+                    </div>
+                    <div class="py-3">
+                        <dt class="font-semibold text-slate-700">CPPOB-IRT</dt>
+                        <dd class="text-slate-600 mt-1">Cara Produksi Pangan Olahan yang Baik untuk Industri Rumah Tangga. Standar higiene dan sanitasi untuk IRTP.</dd>
+                    </div>
+                     <div class="py-3">
+                        <dt class="font-semibold text-slate-700">DIP</dt>
+                        <dd class="text-slate-600 mt-1">Dokumen Informasi Produk. Dossier teknis komprehensif yang wajib dimiliki untuk setiap produk kosmetik yang dinotifikasi.</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <p>&copy;2025 visualisasi oleh Kashafa-MentorPLUS</p>
+            <a href="https://kashafa-mentorplus.my.id/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 transition-colors">Layanan lainnya di https://kashafa-mentorplus.my.id/</a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50,
+            });
+
+            // Mobile Menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('#mobileMenu a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Accordion
+            document.querySelectorAll('.accordion-toggle').forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    const icon = button.querySelector('i');
+                    content.classList.toggle('open');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+
+            // Glossary Modal
+            const glossaryBtn = document.getElementById('glossaryBtn');
+            const glossaryModal = document.getElementById('glossaryModal');
+            const closeGlossaryBtn = document.getElementById('closeGlossaryBtn');
+
+            glossaryBtn.addEventListener('click', () => {
+                glossaryModal.classList.remove('hidden');
+                glossaryModal.classList.add('flex');
+            });
+
+            closeGlossaryBtn.addEventListener('click', () => {
+                glossaryModal.classList.add('hidden');
+                glossaryModal.classList.remove('flex');
+            });
+            
+            glossaryModal.addEventListener('click', (e) => {
+                if (e.target === glossaryModal) {
+                    glossaryModal.classList.add('hidden');
+                    glossaryModal.classList.remove('flex');
+                }
+            });
+
+
+            // Search Functionality
+            const searchInput = document.getElementById('searchInput');
+            const mobileSearchInput = document.getElementById('mobileSearchInput');
+            const mainContent = document.getElementById('mainContent');
+            let originalContent = mainContent.innerHTML;
+
+            const performSearch = (query) => {
+                mainContent.innerHTML = originalContent; // Reset content
+                if (query.trim().length < 2) {
+                    return;
+                }
+                const regex = new RegExp(query, 'gi');
+                const textNodes = getTextNodes(mainContent);
+                textNodes.forEach(node => {
+                    const matches = node.nodeValue.match(regex);
+                    if (matches) {
+                        const parent = node.parentNode;
+                        const newNode = document.createElement('span');
+                        newNode.innerHTML = node.nodeValue.replace(regex, `<span class="highlight">${query}</span>`);
+                        parent.replaceChild(newNode, node);
+                    }
+                });
+            };
+            
+            searchInput.addEventListener('input', (e) => performSearch(e.target.value));
+            mobileSearchInput.addEventListener('input', (e) => performSearch(e.target.value));
+
+            function getTextNodes(element) {
+                let nodes = [];
+                if (element.nodeType === 3) { // Node.TEXT_NODE
+                    nodes.push(element);
+                } else {
+                    for (let i = 0; i < element.childNodes.length; i++) {
+                        nodes = nodes.concat(getTextNodes(element.childNodes[i]));
+                    }
+                }
+                return nodes;
+            }
+
+        });
+    </script>
+</body>
+</html>

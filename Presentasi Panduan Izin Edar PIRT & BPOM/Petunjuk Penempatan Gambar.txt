@@ -1,0 +1,56 @@
+PETUNJUK PENEMPATAN DAN DESKRIPSI GAMBAR
+
+Penting: Untuk membuat website ini tampil dengan visual yang lengkap dan profesional, Anda perlu membuat sebuah folder bernama images di direktori yang sama dengan file index.html. Kemudian, siapkan dan letakkan semua gambar yang disebutkan di bawah ini ke dalam folder images tersebut.
+
+Pastikan nama file gambar sama persis seperti yang tercantum di bawah ini.
+
+Daftar Gambar yang Dibutuhkan:
+Nama File: header-bg.jpg
+
+Penempatan: Latar belakang utama (hero section) di bagian atas halaman.
+
+Deskripsi Realistis: Gambar abstrak profesional dengan nuansa teknologi dan kebersihan. Bisa berupa pola geometris biru lembut, atau visualisasi data yang elegan dengan latar belakang abu-abu muda dan putih. Kesan yang ingin ditampilkan adalah modern, bersih, dan terpercaya.
+
+Nama File: pirt-process.png
+
+Penempatan: Di samping penjelasan tentang "Jalur Digital via OSS" pada Bagian 1.
+
+Deskripsi Realistis: Sebuah diagram alir (flowchart) yang bersih dan modern. Diagram ini harus memiliki 4 langkah utama: (1) "Miliki NIB", (2) "Ajukan via OSS", (3) "Terbit SPP-IRT", (4) "Verifikasi Dinkes". Gunakan ikon sederhana dan palet warna (putih, abu-abu, biru) yang sesuai dengan tema website.
+
+Nama File: bpom-pangan.jpg
+
+Penempatan: Gambar kartu untuk "Jalur Pangan Olahan" di Bagian 2.
+
+Deskripsi Realistis: Foto close-up yang menarik dari berbagai produk makanan olahan berkualitas tinggi yang dikemas secara modern. Contoh: botol saus artisan, kemasan keripik premium, atau barisan produk kalengan yang tertata rapi di rak.
+
+Nama File: bpom-kosmetik.jpg
+
+Penempatan: Gambar kartu untuk "Jalur Kosmetika" di Bagian 2.
+
+Deskripsi Realistis: Foto produk kosmetik yang elegan dan bersih. Misalnya, beberapa botol serum, krim, dan botol parfum yang ditata secara artistik di atas permukaan marmer putih dengan pencahayaan yang lembut.
+
+Nama File: bpom-herbal.jpg
+
+Penempatan: Gambar kartu untuk "Jalur Obat Tradisional" di Bagian 2.
+
+Deskripsi Realistis: Foto yang menampilkan bahan-bahan herbal alami bersama dengan produk jadinya. Contoh: akar kunyit segar di samping botol kapsul ekstrak, atau daun-daun herbal kering yang ditata di sekitar mangkuk berisi jamu bubuk.
+
+Nama File: kuliner-sambal.jpg
+
+Penempatan: Gambar kartu studi kasus "Kuliner: Sambal vs. Rendang Beku".
+
+Deskripsi Realistis: Foto close-up sebotol sambal artisan dengan label yang menarik. Di sekitarnya ada beberapa cabai segar dan bahan-bahan lainnya, memberikan kesan produk rumahan yang otentik dan berkualitas.
+
+Nama File: kosmetik-sabun.jpg
+
+Penempatan: Gambar kartu studi kasus "Kosmetik: Sabun vs. Serum".
+
+Deskripsi Realistis: Beberapa batang sabun buatan tangan (handmade) yang artistik dengan berbagai warna dan tekstur, ditumpuk rapi. Latar belakangnya bersih dan minimalis.
+
+Nama File: herbal-jamu.jpg
+
+Penempatan: Gambar kartu studi kasus "Herbal: Jamu Bubuk vs. Kapsul Ekstrak".
+
+Deskripsi Realistis: Segelas minuman jamu berwarna kuning kunyit yang hangat, dengan uap tipis mengepul. Di sampingnya ada mangkuk kecil berisi bubuk kunyit dan beberapa rimpang kunyit segar.
+
+Dengan menempatkan gambar-gambar ini sesuai petunjuk, presentasi visual website Anda akan menjadi jauh lebih profesional dan menarik.
